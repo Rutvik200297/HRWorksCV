@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rutvik Natu — AI Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  :root {
+    --dark:#0c1320; --accent:#0f766e; --accent-dim:#ccfbf1;
+    --text:#1e293b; --muted:#64748b; --border:#e2e8f0;
+    --sidebar-bg:#f8fafc; --tag-bg:#f0fdfa; --tag-color:#0f766e;
+  }
+  body { font-family:'Outfit','Segoe UI',sans-serif; background:#fff; color:var(--text); font-size:20pt; line-height:1.55; }
+
+  /* HEADER */
+  header {
+    background:var(--dark); padding:26px 36px 22px;
+    display:flex; justify-content:space-between; align-items:flex-end;
+  }
+  .h-left .name { font-size:29pt; font-weight:800; color:#fff; letter-spacing:-0.8px; line-height:1; }
+  .h-left .role { margin-top:5px; font-size:11pt; font-weight:300; color:#5eead4; letter-spacing:0.8px; text-transform:uppercase; }
+  .h-right { text-align:right; font-size:9pt; color:#94a3b8; line-height:1.9; font-weight:300; }
+  .h-right a { color:#5eead4; text-decoration:none; }
+
+  /* PROFIL BAND */
+  .summary-band { background:#f0fdfa; padding:13px 36px; border-bottom:2px solid var(--accent); }
+  .summary-band p { font-size:8.5pt; line-height:1.7; color:#334155; }
+
+  /* BODY GRID */
+  .body-grid { display:grid; grid-template-columns:1fr 268px; }
+
+  /* MAIN */
+  .main { padding:20px 28px 26px 36px; }
+  .section-label {
+    font-size:8pt; font-weight:700; text-transform:uppercase;
+    letter-spacing:2px; color:var(--accent); margin-bottom:12px;
+    padding-bottom:4px; border-bottom:1.5px solid var(--accent-dim);
+  }
+
+  /* JOB ENTRIES */
+  .job { margin-bottom:17px; }
+  .job:last-child { margin-bottom:0; }
+  .job-top { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1px; }
+  .job-title { font-size:12pt; font-weight:600; color:var(--text); }
+  .job-dates { font-size:9pt; color:var(--muted); white-space:nowrap; }
+  .job-co { font-size:11pt; color:var(--accent); font-weight:500; margin-bottom:7px; }
+  .job ul { padding-left:12px; }
+  .job li { margin-bottom:4px; font-size:11pt; line-height:1.58; color:#334155; }
+  .job li::marker { color:var(--accent); }
+  .job li strong { font-weight:600; color:var(--text); }
+
+  /* PROJECT ENTRY — styled box */
+  .proj-entry {
+    background:#f0fdfa;
+    border-left:3px solid var(--accent);
+    padding:10px 13px;
+    border-radius:0 6px 6px 0;
+    margin-bottom:17px;
+  }
+  .proj-entry .job-top { margin-bottom:1px; }
+  .proj-entry .job-co { margin-bottom:7px; }
+  .proj-entry ul { padding-left:12px; }
+  .proj-entry li { font-size:11pt; line-height:1.58; color:#334155; margin-bottom:3px; }
+  .proj-entry li::marker { color:var(--accent); }
+  .proj-entry li strong { font-weight:600; color:var(--text); }
+
+  /* SIDEBAR */
+  .sidebar { background:var(--sidebar-bg); border-left:1px solid var(--border); padding:20px 18px 26px; }
+  .sidebar .section-label { margin-top:16px; }
+  .sidebar .section-label:first-child { margin-top:0; }
+
+  /* SKILL TAGS */
+  .skill-group { margin-bottom:10px; }
+  .sk-cat { font-size:8.2pt; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; color:var(--text); margin-bottom:4px; }
+  .tags { display:flex; flex-wrap:wrap; gap:3px; }
+  .tag { background:var(--tag-bg); color:var(--tag-color); font-size:8pt; font-weight:500; padding:2px 6px; border-radius:99px; }
+
+  /* CERTS */
+  .cert { margin-bottom:9px; }
+  .cert-name { font-size:9pt; font-weight:600; line-height:1.35; }
+  .cert-sub  { font-size:8.5pt; color:#334155; margin:2px 0 1px; font-style:italic; }
+  .cert-meta { font-size:8.2pt; color:var(--muted); }
+
+  /* EDUCATION */
+  .edu-item { margin-bottom:10px; }
+  .edu-deg  { font-size:9.2pt; font-weight:600; line-height:1.35; }
+  .edu-uni  { font-size:9pt; color:var(--accent); margin:2px 0; }
+  .edu-yr   { font-size:8.2pt; color:var(--muted); }
+  .edu-note { font-size:8pt; color:var(--muted); font-style:italic; margin-top:2px; line-height:1.45; }
+
+  /* LANGUAGES */
+  .lang-row { display:flex; justify-content:space-between; font-size:9pt; margin-bottom:4px; }
+  .lang-lvl { color:var(--muted); font-size:8.7pt; }
+
+  /* PRINT */
+  @media print {
+    @page { size:A4; margin:0; }
+    body { -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:10pt; }
+    .body-grid { grid-template-columns:1fr 252px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="h-left">
+    <div class="name">Rutvik Natu</div>
+    <div class="role">AI Engineer &nbsp;·&nbsp; Automation &amp; - Software Solutions Manager</div>
+  </div>
+  <div class="h-right">
+    69207 Sandhausen, Deutschland<br>
+    +49 1777 560324<br>
+    <a href="mailto:rutvik.natu@gmail.com">rutvik.natu@gmail.com</a><br>
+    <a href="#">linkedin.com/in/rutvik-natu-198098a2</a><br>
+    <a href="#">github.com/Rutvik200297</a>
+  </div>
+</header>
+
+<!-- PROFIL -->
+<div class="summary-band">
+  <p>Engagierter AI Engineer mit Erfahrung in modernen KI-Projekten und der erfolgreichen Umsetzung intelligenter Lösungen in Unternehmen. Verbindet technisches Verständnis mit einer strukturierten, lösungsorientierten Arbeitsweise und bringt neue Ideen pragmatisch in bestehende Prozesse ein. Arbeitet gerne teamübergreifend, kommuniziert komplexe Themen verständlich und legt Wert auf nachhaltige, verlässliche Ergebnisse sowie eine gute Zusammenarbeit.</p>
+</div>
+
+<!-- BODY -->
+<div class="body-grid">
+
+  <!-- MAIN: ERFAHRUNG -->
+  <main class="main">
+    <div class="section-label">Berufserfahrung</div>
+
+    <!-- Job 1 -->
+    <div class="job">
+      <div class="job-top">
+        <span class="job-title">Software Solutions Engineer</span>
+        <span class="job-dates">06/2025 – heute</span>
+      </div>
+      <div class="job-co">Octopus Energy Services Germany GmbH &nbsp;&middot;&nbsp; Heidelberg</div>
+      <ul>
+        <li>Entwicklung eines <strong>AI Voice Agents</strong> (Aircall Smart Routing) mit AWS Lambda Serverless, PostgreSQL-Logging und REST-API-Integration — Reduzierung falsch gerouteter Support-Anrufe um <strong>15 %</strong> durch zuverlässige, nachvollziehbare Ergebnisse.</li>
+        <li>Leitung abteilungsübergreifender <strong>Workflow-Automatisierungsprojekte</strong> (BusOps, CFC, Logistik) mit Zapier/n8n, React-Dashboards und Postman-API-Integrationen — vollständige Eliminierung manueller Übergaben über <strong>4+ Abteilungen</strong>.</li>
+        <li>Entwicklung KI-gestützter <strong>E-Mail-Analyse-Prototypen</strong> mit LLM-Integration (Claude API auf AWS), <strong>n8n/Zapier-Workflows</strong>, React-Triage-UIs und PostgreSQL-Archivierung — Beschleunigung der E-Mail-Bearbeitung um <strong>30 %</strong>.</li>
+        <li>Analyse und Priorisierung von Automatisierungs- und AI-Use-Cases nach <strong>Business Impact, Aufwand und Risiko</strong> in enger Abstimmung mit Fachbereichen und Stakeholdern.</li>
+        <li>Evaluierung und Einführung geeigneter AI-Tools und Workflow-Lösungen in produktive Abläufe mit Fokus auf Zeitgewinn, Qualität und Skalierbarkeit.</li>
+      </ul>
+    </div>
+
+    <!-- Job 2: Project -->
+    <div class="proj-entry">
+      <div class="job-top">
+        <span class="job-title">AI &amp; RAG-Entwickler &nbsp;<span style="font-weight:400;font-size:8.5pt;color:var(--muted)">(Projekt)</span></span>
+        <span class="job-dates">01/2026 – 03/2026</span>
+      </div>
+      <div class="job-co">„CS-RAG-Intelligence" – RAG-System &nbsp;&middot;&nbsp; github.com/Rutvik200297/cs-rag-intelligence</div>
+      <ul>
+        <li>Entwicklung eines produktiven <strong>RAG-Systems</strong> mit LLM-APIs (OpenAI, Anthropic, AWS Bedrock), Vektordatenbank, Chunking-Strategien und Retrieval-Pipeline — Lieferung zuverlässiger, erklärbarer Ergebnisse für technische Wissensrecherche.</li>
+      </ul>
+    </div>
+
+    <!-- Job 3 -->
+    <div class="job">
+      <div class="job-top">
+        <span class="job-title"> Automation Engineer</span>
+        <span class="job-dates">08/2024 – 05/2025</span>
+      </div>
+      <div class="job-co">Daulto GmbH (Teil von Octopus Energy Services Germany) &nbsp;&middot;&nbsp; Heidelberg</div>
+      <ul>
+        <li>Konzeption und Umsetzung eines intelligenten <strong>AI-Autoscheduling-Systems</strong> (Salesforce/Praxedo) mit Apex, REST-APIs und PostgreSQL-Optimierung — Steigerung valider Terminvorschläge um <strong>40 %</strong> und automatisierte Neubuchung von <strong>360 Work Orders</strong>.</li>
+        <li>Migration von Zapier-Abhängigkeiten auf direkte API-Integrationen (AWS Apex REST, Webhooks, Flow-Orchestrierung) — Reduzierung manueller Synchronisierungen um <strong>70 %</strong>.</li>
+        <li>Integration von Salesforce-Leads/Opportunities via Apex-APIs und PostgreSQL in einen Heizlastrechner — Verbesserung der Datenqualität und Reduzierung der Nachbearbeitung um <strong>25 %</strong>.</li>
+        <li>Zentrale Anlaufstelle für technische KI-Anfragen: Priorisierung von Anforderungen, Beratung bei <strong>„Build vs. Buy"</strong>-Entscheidungen und Etablierung technischer Richtlinien für sichere, wartbare AI-Integrationen.</li>
+        <li>Begleitung der Prozessadoption durch strukturierte Kommunikation, klare Dokumentation und iterative Optimierung auf Basis von Nutzerfeedback.</li>
+      </ul>
+    </div>
+
+    <!-- Job 4 -->
+    <div class="job">
+      <div class="job-top">
+        <span class="job-title">Business Analyst &amp; Business Development Intern</span>
+        <span class="job-dates">04/2022 – 03/2023</span>
+      </div>
+      <div class="job-co">Match Rider GmbH &nbsp;&middot;&nbsp; Heidelberg</div>
+      <ul>
+        <li>Analyse fachlicher Prozesse und Ableitung konkreter Optimierungspotenziale gemeinsam mit Stakeholdern aus unterschiedlichen Bereichen.</li>
+        <li>Konzeption interaktiver <strong>Power BI Dashboards</strong> für das Projekt Smart City Initiatives — Visualisierung zentraler Mobilitätskennzahlen und KPIs für Entscheidungsträger.</li>
+        <li>Unterstützung bei der Implementierung von <strong>SAP Analytics</strong>-Lösungen für einen multinationalen Kunden — Verbesserung der datengestützten Entscheidungsfindung.</li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="section-label">Technische Fähigkeiten</div>
+
+    <div class="skill-group">
+      <div class="sk-cat">KI / LLMs / Prompt Engineering</div>
+      <div class="tags">
+        <span class="tag">LLMs</span>
+        <span class="tag">RAG-Architekturen</span>
+        <span class="tag">Vektordatenbanken</span>
+        <span class="tag">Prompt Engineering</span>
+        <span class="tag">Agentenbasierte Systeme</span>
+        <span class="tag">OpenAI</span>
+        <span class="tag">Anthropic</span>
+        <span class="tag">AWS Bedrock</span>
+        <span class="tag">Cursor</span>
+        <span class="tag">Gen-AI-Workflows</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="sk-cat">Cloud &amp; Serverless</div>
+      <div class="tags">
+        <span class="tag">AWS Lambda</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Serverless-Architekturen</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="sk-cat">Workflow-Automatisierung</div>
+      <div class="tags">
+        <span class="tag">Zapier</span>
+        <span class="tag">n8n</span>
+        <span class="tag">No-Code/Low-Code</span>
+        <span class="tag">Webhooks</span>
+        <span class="tag">AI-Workflow-Automatisierung</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="sk-cat">API &amp; Integration</div>
+      <div class="tags">
+        <span class="tag">REST-API-Design</span>
+        <span class="tag">GraphQL</span>
+        <span class="tag">Postman</span>
+        <span class="tag">Salesforce Apex</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">GitLab</span>
+        <span class="tag">API-Orchestrierung</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="sk-cat">AI Adoption Management</div>
+      <div class="tags">
+        <span class="tag">Prozessanalyse</span>
+        <span class="tag">Use-Case-Priorisierung</span>
+        <span class="tag">Business Impact</span>
+        <span class="tag">Change Enablement</span>
+        <span class="tag">Tool-Evaluierung</span>
+      </div>
+    </div>
+
+    <div class="section-label">Zertifikate &amp; Weiterbildung</div>
+
+    <div class="cert">
+      <div class="cert-name">Certified Associate in Project Management (CAPM)</div>
+      <div class="cert-sub">Agile · Stakeholder-Kommunikation · Projektsteuerung</div>
+      <div class="cert-meta">Project Management Institute (PMI)</div>
+    </div>
+    <div class="cert">
+      <div class="cert-name">KI-Kompetenzen: LLM-Integration &amp; RAG</div>
+      <div class="cert-sub">Prompt Engineering · RAG · Vektordatenbanken · Agentensysteme · AI-Workflow-Automatisierung auf AWS</div>
+      <div class="cert-meta">OpenAI · Anthropic · AWS Bedrock</div>
+    </div>
+
+    <div class="section-label">Ausbildung</div>
+
+    <div class="edu-item">
+      <div class="edu-deg">M.A. – International Management &amp; Leadership</div>
+      <div class="edu-uni">SRH Hochschule Heidelberg</div>
+      <div class="edu-yr">04/2021 – 03/2023 &nbsp;·&nbsp; Note: 2,1</div>
+      <div class="edu-note">Thesis: Urban Living Labs — Smart &amp; Sustainable Mobility Transitions<br>
+      Data Management · IT-Projektmanagement · Business Intelligence · Digital Transformation</div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-deg">B.Eng. – Computer Engineering</div>
+      <div class="edu-uni">Savitribai Phule Pune University, Indien</div>
+      <div class="edu-yr">05/2015 – 05/2019 &nbsp;·&nbsp; Note: 2,0</div>
+      <div class="edu-note">Business Intelligence · Database &amp; Network Design</div>
+    </div>
+
+    <div class="section-label">Sprachkenntnisse</div>
+    <div class="lang-row"><span>Englisch</span><span class="lang-lvl">Verhandlungssicher (C2)</span></div>
+    <div class="lang-row"><span>Deutsch</span><span class="lang-lvl">Fortgeschritten (B1)</span></div>
+    <div class="lang-row"><span>Hindi</span><span class="lang-lvl">Muttersprache</span></div>
+
+  </aside>
+</div>
+
+</body>
+</html>
